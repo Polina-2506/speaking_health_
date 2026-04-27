@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speaking · Health & Medicine</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --card: #fffcf5;
+    --green: #3a7d6e;
+    --green-light: #e8f4f1;
+    --green-mid: #c2dfd9;
+    --amber: #e8a020;
+    --amber-light: #fdf3e0;
+    --text: #1c1c1c;
+    --muted: #6b6b6b;
+    --border: #ddd5c0;
+    --red: #c0392b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    background-image: radial-gradient(circle at 20% 20%, #d6ede8 0%, transparent 50%),
+                      radial-gradient(circle at 80% 80%, #f0e8d4 0%, transparent 50%);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+    color: var(--text);
+  }
+
+  /* ── HEADER ── */
+  .header {
+    max-width: 680px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+  }
+
+  .level-badge {
+    display: inline-block;
+    background: var(--green);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 0.9rem;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1.1;
+    color: var(--text);
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--green);
+  }
+
+  .subtitle {
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    max-width: 680px;
+    margin: 0 auto 1.6rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .section-icon {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .icon-warm { background: var(--amber-light); }
+  .icon-mid  { background: var(--green-light); }
+  .icon-deep { background: #fde8e8; }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .section-hint {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  /* ── QUESTION CARDS ── */
+  .q-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .q-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem 1.2rem 1rem 1rem;
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: border-color 0.18s, box-shadow 0.18s, transform 0.15s;
+    position: relative;
+    animation: slideIn 0.4s ease both;
+  }
+
+  .q-card:hover {
+    border-color: var(--green);
+    box-shadow: 0 4px 16px rgba(58,125,110,0.12);
+    transform: translateY(-1px);
+  }
+
+  .q-card.done {
+    background: var(--green-light);
+    border-color: var(--green-mid);
+  }
+
+  .q-card.done .q-text { color: var(--green); }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-12px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  .q-num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    color: var(--green);
+    font-weight: 700;
+    min-width: 24px;
+    line-height: 1.4;
+  }
+
+  .q-body { flex: 1; }
+
+  .q-text {
+    font-size: 0.97rem;
+    line-height: 1.55;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .q-vocab {
+    margin-top: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .vocab-chip {
+    background: var(--amber-light);
+    border: 1px solid #e8c870;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    padding: 2px 9px;
+    color: #7a4f00;
+    font-style: italic;
+  }
+
+  .check-mark {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .q-card.done .check-mark { opacity: 1; }
+
+  /* ── USEFUL PHRASES ── */
+  .phrases-box {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem 1.4rem;
+    max-width: 680px;
+    margin: 0 auto 1.6rem;
+  }
+
+  .phrases-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    color: var(--text);
+  }
+
+  .phrase-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+  }
+
+  .phrase-row:last-child { border-bottom: none; }
+
+  .phrase-en { color: var(--green); font-weight: 500; min-width: 180px; }
+  .phrase-ua { color: var(--muted); font-style: italic; }
+
+  /* ── PROGRESS ── */
+  .progress-bar-wrap {
+    max-width: 680px;
+    margin: 0 auto 2rem;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 0.9rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .progress-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .bar-bg {
+    flex: 1;
+    height: 8px;
+    background: var(--green-mid);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-count {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--green);
+    white-space: nowrap;
+  }
+
+  /* ── TIMER ── */
+  .timer-row {
+    max-width: 680px;
+    margin: 0 auto 1.8rem;
+    display: flex;
+    gap: 0.6rem;
+    justify-content: center;
+  }
+
+  .timer-btn {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 0.5rem 1.2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.18s;
+    color: var(--text);
+  }
+
+  .timer-btn:hover { border-color: var(--green); background: var(--green-light); }
+  .timer-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+
+  #timer-display {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--green-light);
+    border: 1.5px solid var(--green-mid);
+    border-radius: 10px;
+    padding: 0.5rem 1.2rem;
+    min-width: 70px;
+    text-align: center;
+  }
+
+  #timer-display.urgent { color: var(--red); background: #fde8e8; border-color: #f5b8b8; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="level-badge">A2+ · Speaking Practice</div>
+  <h1>Health &amp; <em>Medicine</em></h1>
+  <p class="subtitle">Click a question when you've answered it · tap the vocab hints for ideas</p>
+</div>
+
+<!-- TIMER -->
+<div class="timer-row">
+  <button class="timer-btn" onclick="startTimer(60)">⏱ 1 min</button>
+  <button class="timer-btn" onclick="startTimer(120)">⏱ 2 min</button>
+  <button class="timer-btn" onclick="stopTimer()">■ Stop</button>
+  <div id="timer-display">–:––</div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-bar-wrap">
+  <span class="progress-label">Questions answered</span>
+  <div class="bar-bg"><div class="bar-fill" id="bar"></div></div>
+  <span class="progress-count" id="count">0 / 12</span>
+</div>
+
+<!-- SECTION 1 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-warm">🌱</div>
+    <div>
+      <div class="section-title">Warm-up — Personal experience</div>
+      <div class="section-hint">Easy questions to get started</div>
+    </div>
+  </div>
+  <div class="q-list">
+    <div class="q-card" onclick="toggleDone(this)">
+      <div class="q-num">1</div>
+      <div class="q-body">
+        <div class="q-text">How often do you go to the doctor? Do you prefer to go alone or with someone?</div>
+        <div class="q-vocab">
+          <span class="vocab-chip">once a year</span>
+          <span class="vocab-chip">when I feel sick</span>
+          <span class="vocab-chip">I prefer to…</span>
+        </div>
+      </div>
+      <div class="check-mark">✓</div>
+    </div>
+    <div class="q-card" onclick="toggleDone(this)">
+      <div class="q-num">2</div>
+      <div class="q-body">
+        <div class="q-text">When was the last time you were ill? What did you have? How did you feel?</div>
+        <div class="q-vocab">
+          <span class="vocab-chip">I had a cold / flu</span>
+          <span class="vocab-chip">I felt terrible</span>
+          <span class="vocab-chip">I stayed in bed</span>
+        </div>
+      </div>
+      <div class="check-mark">✓</div>
+    </div>
+    <div class="q-card" onclick="toggleDone(this)">
+      <div class="q-num">3</div>
+      <div class="q-body">
+        <div class="q-text">Do you take any vitamins or medicine regularly? Why or why not?</div>
+        <div class="q-vocab">
+          <span class="vocab-chip">vitamin D / C</span>
+          <span class="vocab-chip">I think it helps</span>
+          <span class="vocab-chip">I don't believe in…</span>
+        </div>
+      </div>
+      <div class="check-mark">✓</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-mid">💬</div>
+    <div>
+      <div class="section-title">Main questions — Habits & opinions</div>
+      <div class="section-hint">Share your thoughts and experiences</div>
+    </div>
+  </div>
+  <div class="q-list">
+    <div class="q-card" onclick="toggleDone(this)">
+      <div class="q-num">4</div>
+      <div class="q-body">
+        <div class="q-text">What do you do to stay healthy? Do you think you have a healthy lifestyle?</div>
+        <div class="q-vocab">
+          <span class="vocab-chip">I try to eat well</span>
+          <span class="vocab-chip">I exercise / sleep enough</span>
+          <span class="vocab-chip">not really, because…</span>
+        </div>
+      </div>
+      <div class="check-mark">✓</div>
+    </div>
+    <div class="q-card" onclick="toggleDone(this)">
+      <div class="q-num">5</div>
+      <div class="q-body">
+        <div class="q-text">Do you think mental health is as important as physical health? Why?</div>
+        <div class="q-vocab">
+          <span class="vocab-chip">I think / I believe</span>
+          <span class="vocab-chip">stress, anxiety</span>
+          <span class="vocab-chip">they are connected</span>
+        </div>
+      </div>
+      <div class="check-mark">✓</div>
+    </div>
+    <div class="q-card" onclick="toggleDone(this)">
+      <div class="q-num">6</div>
+      <div class="q-body">
+        <div class="q-text">Have you ever been in a hospital — as a patient or to visit someone? How was it?</div>
+        <div class="q-vocab">
+          <span class="vocab-chip">it was scary / fine</span>
+          <span class="vocab-chip">the doctors were…</span>
+          <span class="vocab-chip">I had to wait a long time</span>
+        </div>
+      </div>
+      <div class="check-mark">✓</div>
+    </div>
+    <div class="q-card" onclick="toggleDone(this)">
+      <div class="q-num">7</div>
+      <div class="q-body">
+        <div class="q-text">What home remedies do people use in your family when someone is sick?</div>
+        <div class="q-vocab">
+          <span class="vocab-chip">honey and lemon</span>
+          <span class="vocab-chip">my grandmother always…</span>
+          <span class="vocab-chip">I'm not sure it works, but…</span>
+        </div>
+      </div>
+      <div class="check-mark">✓</div>
+    </div>
+    <div class="q-card" onclick="toggleDone(this)">
+      <div class="q-num">8</div>
+      <div class="q-body">
+        <div class="q-text">Do you think doctors in your country are good? Is it easy to get medical help?</div>
+        <div class="q-vocab">
+          <span class="vocab-chip">it depends on…</span>
+          <span class="vocab-chip">you have to wait a lot</span>
+          <span class="vocab-chip">private / public medicine</span>
+        </div>
+      </div>
+      <div class="check-mark">✓</div>
+    </div>
+    <div class="q-card" onclick="toggleDone(this)">
+      <div class="q-num">9</div>
+      <div class="q-body">
+        <div class="q-text">Is it easy for you to talk about health problems? Do you prefer not to discuss it?</div>
+        <div class="q-vocab">
+          <span class="vocab-chip">I feel comfortable…</span>
+          <span class="vocab-chip">it's quite personal</span>
+          <span class="vocab-chip">it depends on who I talk to</span>
+        </div>
+      </div>
+      <div class="check-mark">✓</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-icon icon-deep">🔥</div>
+    <div>
+      <div class="section-title">Challenge — Think deeper</div>
+      <div class="section-hint">A bit more complex — take your time!</div>
+    </div>
+  </div>
+  <div class="q-list">
+    <div class="q-card" onclick="toggleDone(this)">
+      <div class="q-num">10</div>
+      <div class="q-body">
+        <div class="q-text">Some people search their symptoms on Google instead of going to a doctor. Do you do this? Is it a good idea?</div>
+        <div class="q-vocab">
+          <span class="vocab-chip">I sometimes do…</span>
+          <span class="vocab-chip">it can be useful / dangerous</span>
+          <span class="vocab-chip">it makes me more anxious</span>
+        </div>
+      </div>
+      <div class="check-mark">✓</div>
+    </div>
+    <div class="q-card" onclick="toggleDone(this)">
+      <div class="q-num">11</div>
+      <div class="q-body">
+        <div class="q-text">Do you think young people think about their health enough? What could they do better?</div>
+        <div class="q-vocab">
+          <span class="vocab-chip">I think we often ignore…</span>
+          <span class="vocab-chip">sleep, diet, exercise</span>
+          <span class="vocab-chip">we should / could…</span>
+        </div>
+      </div>
+      <div class="check-mark">✓</div>
+    </div>
+    <div class="q-card" onclick="toggleDone(this)">
+      <div class="q-num">12</div>
+      <div class="q-body">
+        <div class="q-text">If you could change one thing about healthcare in your country, what would it be?</div>
+        <div class="q-vocab">
+          <span class="vocab-chip">I would make it cheaper / faster</span>
+          <span class="vocab-chip">better salaries for doctors</span>
+          <span class="vocab-chip">more hospitals in small towns</span>
+        </div>
+      </div>
+      <div class="check-mark">✓</div>
+    </div>
+  </div>
+</div>
+
+<!-- USEFUL PHRASES -->
+<div class="phrases-box">
+  <div class="phrases-title">💡 Useful phrases for speaking</div>
+  <div class="phrase-row"><span class="phrase-en">I think / I believe…</span><span class="phrase-ua">Я думаю / вважаю…</span></div>
+  <div class="phrase-row"><span class="phrase-en">In my opinion…</span><span class="phrase-ua">На мою думку…</span></div>
+  <div class="phrase-row"><span class="phrase-en">I'm not sure, but…</span><span class="phrase-ua">Я не впевнена, але…</span></div>
+  <div class="phrase-row"><span class="phrase-en">It depends on…</span><span class="phrase-ua">Це залежить від…</span></div>
+  <div class="phrase-row"><span class="phrase-en">For example… / For instance…</span><span class="phrase-ua">Наприклад…</span></div>
+  <div class="phrase-row"><span class="phrase-en">I agree / I disagree because…</span><span class="phrase-ua">Я погоджуюся / не погоджуюся, тому що…</span></div>
+  <div class="phrase-row"><span class="phrase-en">That's a good question…</span><span class="phrase-ua">Гарне питання…</span></div>
+  <div class="phrase-row"><span class="phrase-en">Let me think for a second…</span><span class="phrase-ua">Дай подумаю секунду…</span></div>
+</div>
+
+<script>
+  const TOTAL = 12;
+  let done = 0;
+
+  function toggleDone(card) {
+    card.classList.toggle('done');
+    done = document.querySelectorAll('.q-card.done').length;
+    document.getElementById('count').textContent = `${done} / ${TOTAL}`;
+    document.getElementById('bar').style.width = `${(done/TOTAL)*100}%`;
+  }
+
+  // ── TIMER ──
+  let timerInterval = null;
+  let timerSeconds = 0;
+
+  function startTimer(seconds) {
+    clearInterval(timerInterval);
+    timerSeconds = seconds;
+    updateTimerDisplay();
+    document.querySelectorAll('.timer-btn').forEach(b => b.classList.remove('active'));
+    const btn = seconds === 60
+      ? document.querySelectorAll('.timer-btn')[0]
+      : document.querySelectorAll('.timer-btn')[1];
+    btn.classList.add('active');
+
+    timerInterval = setInterval(() => {
+      timerSeconds--;
+      updateTimerDisplay();
+      if (timerSeconds <= 0) {
+        clearInterval(timerInterval);
+        document.getElementById('timer-display').textContent = '⏰';
+        document.querySelectorAll('.timer-btn').forEach(b => b.classList.remove('active'));
+      }
+    }, 1000);
+  }
+
+  function stopTimer() {
+    clearInterval(timerInterval);
+    document.getElementById('timer-display').textContent = '–:––';
+    document.getElementById('timer-display').classList.remove('urgent');
+    document.querySelectorAll('.timer-btn').forEach(b => b.classList.remove('active'));
+  }
+
+  function updateTimerDisplay() {
+    const m = Math.floor(timerSeconds / 60);
+    const s = timerSeconds % 60;
+    const el = document.getElementById('timer-display');
+    el.textContent = `${m}:${s.toString().padStart(2,'0')}`;
+    el.classList.toggle('urgent', timerSeconds <= 10 && timerSeconds > 0);
+  }
+</script>
+</body>
+</html>
